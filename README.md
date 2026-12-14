@@ -23,6 +23,19 @@
 
 ---
 
+## Screenshots & Demonstration
+
+### Dashboard & Live Statistics
+![TellTown Dashboard](screenshot/dashboard.png)
+
+### Issue Filing Form
+![TellTown Issue Filing](screenshot/issue_filing.png)
+
+### Issue Feed & Output
+![TellTown Output](screenshot/output.png)
+
+---
+
 ## Application Architecture
 
 TellTown follows a clean **client–server architecture** with an **MVC (Model–View–Controller)** pattern on the backend:
@@ -69,15 +82,3 @@ Telltown/
 ├── screenshots/                 # Application screenshots for documentation
 ├── .gitignore                   # Excludes node_modules and .env secrets
 └── README.md
-
-## Screenshots & Demonstration
-
-### Dashboard & Live Statistics
-![TellTown Dashboard](screenshot/dashboard.png)
-
-### Issue Filing Form
-![TellTown Issue Filing](screenshot/issue_filing.png)
-
-### Issue Feed & Output
-![TellTown Output](screenshot/output.png)
-
