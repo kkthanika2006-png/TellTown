@@ -55,14 +55,38 @@ const getIssueStats = async (req, res, next) => {
   }
 };
 
+const validateIssueInput = (body) => {
+  for (const field of ['title', 'description', 'location']) {
+    if (typeof body[field] === 'string' && body[field].trim() === '') {
+      return `The ${field} field cannot be blank.`;
+    }
+  }
+
+  for (const field of ['category', 'severity', 'status']) {
+    if (body[field] !== undefined) {
+      const allowedValues = Issue.schema.path(field).enumValues;
+      if (!allowedValues.includes(body[field])) {
+        return `Invalid ${field}. Allowed values: ${allowedValues.join(', ')}.`;
+      }
+    }
+  }
+
+  return null;
+};
+
 const createIssue = async (req, res, next) => {
   try {
-    const { title, description, category, severity, location, reportedBy } = req.body;
+    const { title, description, category, severity, status, location, reportedBy } = req.body;
+    const validationMessage = validateIssueInput(req.body);
+    if (validationMessage) {
+      return res.status(400).json({ message: validationMessage });
+    }
     const issue = await Issue.create({
       title,
       description,
       category,
       severity,
+      status,
       location,
       reportedBy: reportedBy && reportedBy.trim() ? reportedBy.trim() : 'Anonymous Neighbor'
     });
@@ -74,6 +98,10 @@ const createIssue = async (req, res, next) => {
 
 const updateIssue = async (req, res, next) => {
   try {
+    const validationMessage = validateIssueInput(req.body);
+    if (validationMessage) {
+      return res.status(400).json({ message: validationMessage });
+    }
     const { id } = req.params;
     if (!isValidId(id)) {
       return res.status(400).json({ message: 'Invalid issue ID format' });
