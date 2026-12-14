@@ -38,3 +38,46 @@ TellTown follows a clean **client–server architecture** with an **MVC (Model�
                                                                    │     MongoDB Atlas Cluster    │
                                                                    │     (telltown / issues)      │
                                                                    └──────────────────────────────┘
+
+Project Structure
+
+Telltown/
+├── client/                      # React + Vite frontend
+│   ├── src/
+│   │   ├── api/
+│   │   │   └── issuesApi.js     # Centralized Fetch API wrapper
+│   │   ├── App.jsx              # Dashboard, report form, filters, edit UI, issue cards
+│   │   ├── App.css              # Responsive layout, hero banner, badges, card styles
+│   │   └── main.jsx             # React DOM root mount
+│   ├── index.html               # App entry HTML & Google Fonts
+│   ├── package.json
+│   └── vite.config.js
+├── server/                      # Node.js + Express MVC backend
+│   ├── config/
+│   │   └── db.js                # MongoDB Atlas connection handler
+│   ├── controllers/
+│   │   └── issueController.js   # CRUD, stats aggregation, upvote, and validation logic
+│   ├── middleware/
+│   │   └── errorHandler.js      # Centralized error-handling middleware
+│   ├── models/
+│   │   └── Issue.js             # Mongoose schema, defaults, and enums
+│   ├── routes/
+│   │   └── issueRoutes.js       # Express REST routes (/api/issues)
+│   ├── seed.js                  # Database seeding script (6 sample civic reports)
+│   ├── server.js                # Express app initialization & middleware
+│   └── package.json
+├── screenshots/                 # Application screenshots for documentation
+├── .gitignore                   # Excludes node_modules and .env secrets
+└── README.md
+
+## Screenshots & Demonstration
+
+### Dashboard & Live Statistics
+![TellTown Dashboard](screenshot/dashboard.png)
+
+### Issue Filing Form
+![TellTown Issue Filing](screenshot/issue_filing.png)
+
+### Issue Feed & Output
+![TellTown Output](screenshot/output.png)
+
